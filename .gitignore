@@ -1,0 +1,8 @@
+kit/
+research/data/
+state/
+logs/
+__pycache__/
+*.pyc
+.env
+*key*.json
