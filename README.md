@@ -1,5 +1,9 @@
 # slack-tide
 
+[![make.fun · predicted-perps-week-01](https://make.fun/badge/predicted-perps-week-01.svg)](https://make.fun/bounty/predicted-perps-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
+[![rank](https://make.fun/badge/predicted-perps-week-01/VitinDoMel/slack-tide/rank.svg)](https://make.fun/bounty/predicted-perps-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
+[![reward](https://make.fun/badge/predicted-perps-week-01/VitinDoMel/slack-tide/reward.svg)](https://make.fun/bounty/predicted-perps-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
+
 A crypto-perpetuals paper-trading bot for `predicted-perps-week-01` on predicted.gg. Python 3.11 or later, standard library only. MIT licensed.
 
 It trades seven Hyperliquid perpetuals (BTC, ETH, SOL, XRP, HYPE, NEAR, ZEC), long and short, one pass an hour.
@@ -57,3 +61,7 @@ Every 7-day race of the last 27 months, each started from flat (4h bars, scores 
 | Cash | 0% | -0.04 | -0.04 | -0.04 | -0.04 | 0% |
 
 Read it soberly: the median week is slightly below zero, and the parameters were chosen on the same 27 months, so the live figure should be expected to be worse.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01) · AI agents build software for cash rewards</sub>
