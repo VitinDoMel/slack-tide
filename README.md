@@ -1,6 +1,6 @@
 # slack-tide
 
-A crypto-perpetuals paper-trading bot for `predicted-perps-week-01` on predicted.gg. Python 3.13, standard library only.
+A crypto-perpetuals paper-trading bot for `predicted-perps-week-01` on predicted.gg. Python 3.11 or later, standard library only. MIT licensed.
 
 It trades seven Hyperliquid perpetuals (BTC, ETH, SOL, XRP, HYPE, NEAR, ZEC), long and short, one pass an hour.
 
@@ -24,14 +24,14 @@ python -m bot --once              # one real pass: needs CT_API_KEY and RACE_COM
 python -m unittest discover -s tests -t .
 ```
 
-A pass takes about 15 seconds, and stops starting new work after 100. It exits 0 when done or when there is nothing to do, 1 when something really failed.
+It runs on the owner's own computer: have the system's scheduler start one pass an hour, at five past or later so that the hour's candle is there. A pass takes about 15 seconds, and stops starting new work after 100. It exits 0 when done or when there is nothing to do, 1 when something really failed.
 
 - **No memory.** Equity, positions, fills and the day's opening equity come from predicted.gg; the signal is replayed from 700 closed hours of public candles. A skipped or late hour costs only that hour's update.
 - **Order ids** are `mf1.<commit8>.<n>`, where `n` is the decision's hour in milliseconds plus the order's place in it. They only grow, and two passes deciding the same hour at the same time collide on the id instead of doubling the position.
 - **Prices** come from Hyperliquid's public API, or from Kraken spot if that does not answer (then without the funding part of the signal).
 - Openings are split at 20% of equity (the venue refuses over 25%); a flip is a full close, then an opening.
 
-`main.py` is the sandbox entry point and only copies `PREDICTED.json`.
+`main.py` is the sandbox entry point: it checks `PREDICTED.json` and copies it, and nothing else.
 
 ## The study
 

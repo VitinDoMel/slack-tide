@@ -43,7 +43,8 @@ def evaluate(job):
 
 
 def show(label, s, info, parts):
-    print(f"{label:34} sharpe {s['sharpe']:5.2f} [{' '.join(f'{p['sharpe']:5.2f}' for p in parts)}]  >0 {s['pos']:4.0%}  "
+    periods = " ".join(format(p["sharpe"], "5.2f") for p in parts)
+    print(f"{label:34} sharpe {s['sharpe']:5.2f} [{periods}]  >0 {s['pos']:4.0%}  "
           f"q1 {s['q1']:6.2f} med {s['med']:6.2f} q3 {s['q3']:6.2f} p90 {s['p90']:6.2f} worst {s['worst']:7.2f}  "
           f"vol {s['vol']:.2%} day {s['worst_day']:6.1%} gross {info['gross']:.2f} fees/d {info['fees_day']*1e4:4.1f}bp "
           f"fund/d {info['funding_day']*1e4:4.1f}bp trades/w {info['trades_week']:4.1f} stops {info['stops']}", flush=True)
